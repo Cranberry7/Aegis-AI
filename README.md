@@ -3,7 +3,6 @@
 
 <div align="center">
   
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Node](https://img.shields.io/badge/node-22.13-green.svg)
 ![Python](https://img.shields.io/badge/python-3.12+-blue.svg)
 ![NestJS](https://img.shields.io/badge/NestJS-10.0-red.svg)
