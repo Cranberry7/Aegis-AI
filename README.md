@@ -8,10 +8,11 @@
 ![NestJS](https://img.shields.io/badge/NestJS-10.0-red.svg)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-teal.svg)
 ![React](https://img.shields.io/badge/React-18.3-blue.svg)
+[![Deploy](https://img.shields.io/badge/▲_Live_Demo-Vercel-black.svg)](https://aegis-rcq6sk0nx-cranberry7s-projects.vercel.app)
 
 **An enterprise-grade AI-powered customer support platform leveraging multi-agent orchestration, RAG, and real-time streaming**
 
-[Features](#-features) • [Architecture](#-architecture) • [Getting Started](#-getting-started) • [Documentation](#-documentation) • [Tech Stack](#-tech-stack)
+🔗 **[Live Demo](https://aegis-rcq6sk0nx-cranberry7s-projects.vercel.app)** • [Features](#-features) • [Architecture](#-architecture) • [Getting Started](#-getting-started) • [Documentation](#-documentation) • [Tech Stack](#-tech-stack)
 
 </div>
 
