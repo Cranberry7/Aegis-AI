@@ -1,10 +1,7 @@
 <h1 align="center">Aegis AI</h1>
-<p align="center">Enterprise AI Knowledge Platform</p>
 
 <div align="center">
   
-[![Deploy](https://img.shields.io/badge/▲_Live_Demo-Vercel-black.svg)](https://aegis-rcq6sk0nx-cranberry7s-projects.vercel.app)
-
 **An enterprise-grade AI-powered customer support platform leveraging multi-agent orchestration, RAG, and real-time streaming**
 
 🔗 **[Live Demo](https://aegis-rcq6sk0nx-cranberry7s-projects.vercel.app)** • [Features](#-features) • [Architecture](#-architecture) • [Getting Started](#-getting-started) • [Documentation](#-documentation) • [Tech Stack](#-tech-stack)
