@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { ArrowRight, XIcon } from 'lucide-react';
 import { Message } from '@/types/chatInterface';
-import { Button } from '@/components/ui/button';
 import TextareaAutosize from 'react-textarea-autosize';
 import { MessageRole } from '@/enums/message';
 import { API_ROUTES } from '@/constants/routes';
@@ -388,13 +387,14 @@ const ChatInterface: React.FC = () => {
     <Unauthorised />
   ) : (
     <div
-      className="flex relative h-full w-full"
+      className="flex relative h-full w-full fluid-gradient-bg"
       style={{
         height: 'calc(100vh - 40px )',
         maxHeight: 'calc(100vh - 40px )',
         overflow: 'hidden',
       }}
     >
+      <div className="mesh-glow"></div>
       <ResizablePanelGroup direction="horizontal">
         <ResizablePanel minSize={20}>
           <div className="flex flex-col relative justify-end flex-1 h-full w-full">
@@ -407,53 +407,43 @@ const ChatInterface: React.FC = () => {
               askSuggestedQuestion={askSuggestedQuestion}
               handleSendMessage={handleSendMessage}
             />
-            <div className="flex border-2 m-4 p-2 pl-4 mb-8 rounded-2xl items-center self-center w-[90%] md:w-[60%] bg-[#ffffff15]">
-              <TextareaAutosize
-                placeholder="Type your message..."
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyDown={async (e) => {
-                  if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey) {
-                    e.preventDefault();
-                    await handleSendMessage(inputValue);
-                  }
-                }}
-                minRows={1}
-                maxRows={4}
-                style={{
-                  background: 'none',
-                  outline: 'none',
-                  border: 'none',
-                  resize: 'none',
-                  width: '100%',
-                }}
-              />
-              {isLoading ? (
-                <Button
-                  variant="default"
-                  color="primary"
-                  onClick={() => controller.abort()}
-                  style={{
-                    marginLeft: '10px',
-                    borderRadius: '30px',
+            <div className="max-w-4xl mx-auto w-full relative group pb-6 z-50 px-4 md:px-0 mt-4">
+              <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-inverse-primary/20 rounded-2xl blur opacity-25 group-focus-within:opacity-50 transition duration-1000"></div>
+              <div className="relative flex items-center bg-black/40 backdrop-blur-3xl rounded-xl border border-white/10 p-2 pl-6 shadow-2xl">
+                <TextareaAutosize
+                  placeholder="Whisper to Aegis..."
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onKeyDown={async (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey) {
+                      e.preventDefault();
+                      await handleSendMessage(inputValue);
+                    }
                   }}
-                >
-                  <XIcon strokeWidth={4} />
-                </Button>
-              ) : (
-                <Button
-                  variant="default"
-                  onClick={async () => {
-                    await handleSendMessage(inputValue);
-                  }}
-                  className="rounded-3xl self-end"
-                  style={{
-                    padding: 20,
-                  }}
-                >
-                  <ArrowRight strokeWidth={4} color="hsl(var(--background))" />
-                </Button>
-              )}
+                  minRows={1}
+                  maxRows={4}
+                  className="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant font-label text-sm md:text-base tracking-widest outline-none resize-none pt-2"
+                />
+                <div className="flex items-center gap-2 pr-2">
+                  {isLoading ? (
+                    <button
+                      onClick={() => controller.abort()}
+                      className="bg-error/80 text-white p-3 rounded-lg flex items-center justify-center hover:shadow-[0_0_20px_rgba(215,51,87,0.4)] transition-all duration-300 ml-2"
+                    >
+                      <XIcon size={20} strokeWidth={3} />
+                    </button>
+                  ) : (
+                    <button
+                      onClick={async () => {
+                        await handleSendMessage(inputValue);
+                      }}
+                      className="bg-primary text-black p-3 rounded-lg flex items-center justify-center hover:shadow-[0_0_20px_rgba(192,161,249,0.4)] transition-all duration-300 ml-2"
+                    >
+                      <ArrowRight size={20} strokeWidth={3} />
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </ResizablePanel>

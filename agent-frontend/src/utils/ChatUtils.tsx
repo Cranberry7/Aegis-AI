@@ -619,38 +619,43 @@ export function GetScrollAreaView({
                   )}
                 </div>
               ) : message.type === MessageRole.USER ? (
-                <div className="bg-primary text-background px-4 py-2 rounded-2xl ml-auto w-fit rounded-tr-xs max-w-full md:max-w-3/4 mb-1">
-                  <pre className="whitespace-pre-wrap ">{message.content}</pre>
+                <div className="flex flex-col gap-2 items-end ml-auto max-w-[85%] mb-4 mt-2">
+                  <div className="flex items-center gap-2 mb-1 px-1">
+                    <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant opacity-70">You</span>
+                  </div>
+                  <div className="bg-primary/90 backdrop-blur-lg text-on-primary p-4 rounded-2xl shadow-[0_10px_30px_rgba(192,161,249,0.15)] leading-relaxed text-sm md:text-base">
+                    <pre className="whitespace-pre-wrap font-body">{message.content}</pre>
+                  </div>
                 </div>
               ) : (
                 <div
                   key={index}
-                  className={`mb-2 gap-2 flex items-start
+                  className={`flex flex-col gap-2 items-start max-w-[95%] md:max-w-[85%] mb-6 mt-2
                       ${message.type === MessageRole.DEBUG ? 'text-muted-foreground' : ''}`}
                 >
-                  <div
-                    style={{
-                      padding: '10px',
-                      borderRadius: 16,
-                      paddingLeft: 16,
-                      paddingRight: 16,
-                      borderTopLeftRadius: 4,
-                      position: 'relative',
-                    }}
-                  >
-                    {message.reasoning && (
-                      <ReasoningComponent
-                        initialOpen={message.content <= ''}
-                        reasoning={message.reasoning}
+                  {index === 0 && message.content === defaultMessages[0].content ? null : (
+                    <div className="flex items-center gap-2 mb-1 px-1">
+                      <span className="material-symbols-outlined text-primary text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>temp_preferences_custom</span>
+                      <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant opacity-70">Aegis Response</span>
+                    </div>
+                  )}
+                  <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-5 rounded-2xl text-on-surface leading-relaxed relative overflow-hidden w-full group">
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none"></div>
+                    <div className="relative z-10 w-full text-sm md:text-base break-words">
+                      {message.reasoning && (
+                        <ReasoningComponent
+                          initialOpen={message.content <= ''}
+                          reasoning={message.reasoning}
+                        />
+                      )}
+                      <AgentMessage
+                        message={message}
+                        index={index}
+                        handleFeedback={handleFeedback}
+                        isLoading={isLoading ?? false}
+                        readOnly={readOnly}
                       />
-                    )}
-                    <AgentMessage
-                      message={message}
-                      index={index}
-                      handleFeedback={handleFeedback}
-                      isLoading={isLoading ?? false}
-                      readOnly={readOnly}
-                    />
+                    </div>
                   </div>
                 </div>
               )}

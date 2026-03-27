@@ -37,10 +37,17 @@ async function bootstrap() {
   const appLogger = app.get(WinstonCloudWatchLogger);
   app.useLogger(appLogger);
 
-  app.connectMicroservice(getRabbitMQMicroserviceConfig(configService));
   const port = configService.get<number>(ConfigVariables.BACKEND_PORT);
+  const environment = configService.get<string>(ConfigVariables.ENVIRONMENT);
 
-  await app.startAllMicroservices();
+  // Only connect RabbitMQ microservice listener in production — in DEV, skip to avoid blocking startup
+  if (environment !== Environments.DEV) {
+    app.connectMicroservice(getRabbitMQMicroserviceConfig(configService));
+    await app.startAllMicroservices();
+    console.log('[RabbitMQ] Microservice transport connected');
+  } else {
+    console.log('[RabbitMQ] Skipping microservice transport in DEV mode');
+  }
   const openApiPath = join(__dirname, '..', 'openapi.json');
 
   app.use('/openapi.json', (req, res) => {

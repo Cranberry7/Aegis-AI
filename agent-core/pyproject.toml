@@ -57,14 +57,14 @@ package-mode = true
 packages = [{ include = "app" }]
 
 [tool.poetry.scripts]
-"start:dev" = "run:run_dev"
-"start:prod" = "run:run"
-"run:celery" = "scripts:run_celery"
-"run:celery:debug" = "scripts:run_celery_debug"
-"run:pre-commit" = "scripts:run_pre_commit"
-"run:linter" = "scripts:ruff_check"
-"run:linter:fix" = "scripts:ruff_check_fix"
-"run:quantize-reranker" = "scripts:quantize_reranker_model"
+"start-dev" = "run:run_dev"
+"start-prod" = "run:run"
+"run-celery" = "scripts:run_celery"
+"run-celery-debug" = "scripts:run_celery_debug"
+"run-pre-commit" = "scripts:run_pre_commit"
+"run-linter" = "scripts:ruff_check"
+"run-linter-fix" = "scripts:ruff_check_fix"
+"run-quantize-reranker" = "scripts:quantize_reranker_model"
 
 
 [tool.ruff]

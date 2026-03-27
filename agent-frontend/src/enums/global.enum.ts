@@ -1,5 +1,5 @@
 export enum GlobalNames {
-  APP_NAME = 'sarvaha.ai',
+  APP_NAME = 'Aegis',
 }
 
 export enum ErrorMessages {
