@@ -681,12 +681,4 @@ docker-compose -f docker-compose.prod.yml up -d --scale core=3
 
 ---
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-⭐ Star this repo if you find it helpful!
-
 </div>
